@@ -119,7 +119,7 @@ function parseDnsResponse(buffer) {
 
 async function getComssIp(domain) {
   const query = base64UrlEncode(buildDnsQuery(domain));
-  const res = await fetch(`https://dns.comss.one/dns-query?dns=${query}`, {
+  const res = await fetch(`http://185.236.10.189/dns-query?dns=${query}`, {
     headers: { 'Accept': 'application/dns-message' },
     signal: AbortSignal.timeout(10_000)
   });
